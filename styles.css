@@ -1,0 +1,202 @@
+/* ======================= */
+/* Global Styles & Background */
+/* ======================= */
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+    overflow: hidden;
+
+    /* Animated gradient background */
+    background: linear-gradient(135deg, #ffe6f7, #ffd1e8, #ffd6f0);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ======================= */
+/* Container & Message */
+/* ======================= */
+.container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    animation: popIn 1.5s ease;
+}
+
+.message {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ======================= */
+/* Heart Animation Container */
+/* ======================= */
+.heart-container {
+    position: relative;
+    width: 120px;
+    height: 110px;
+    margin-bottom: 30px;
+    animation: float 3s ease-in-out infinite;
+}
+
+/* Heart Shapes with floatY, heartbeat, glow */
+.heart {
+    position: absolute;
+    top: 20px;
+    left: 0;
+    width: 100px;
+    height: 100px;
+    background: #ff3366;
+    border-radius: 50%;
+    transform: rotate(-45deg) scale(1);
+    animation: heartbeat 1s infinite alternate, glow 2s infinite, floatY 3s ease-in-out infinite;
+}
+
+.heart:nth-child(2) {
+    left: 50px;
+    background: #ff6699;
+}
+
+/* Heart Animations */
+@keyframes heartbeat {
+    0% { transform: rotate(-45deg) scale(1); }
+    100% { transform: rotate(-45deg) scale(1.25); }
+}
+
+@keyframes floatY {
+    0% { transform: rotate(-45deg) translateY(0) scale(1); }
+    50% { transform: rotate(-45deg) translateY(-20px) scale(1.1); }
+    100% { transform: rotate(-45deg) translateY(0) scale(1); }
+}
+
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0); }
+}
+
+@keyframes glow {
+    0% { box-shadow: 0 0 10px rgba(255, 51, 102, 0.4); }
+    100% { box-shadow: 0 0 25px rgba(255, 51, 102, 0.9); }
+}
+
+/* ======================= */
+/* Messages & Text */
+/* ======================= */
+.message h1 {
+    font-size: 2.6rem;
+    color: #e60073;
+    margin-bottom: 15px;
+    animation: fadeInDown 2s ease;
+    text-align: center;
+}
+
+.description {
+    font-size: 1.15rem;
+    color: #333;
+    max-width: 600px;
+    margin: 10px 0;
+    text-align: center;
+    animation: fadeIn 2.5s ease;
+}
+
+.surprise-message {
+    font-size: 1.6rem;
+    color: #ff3366;
+    margin-top: 25px;
+    display: none;
+    animation: surprisePop 1s ease forwards;
+}
+
+/* ======================= */
+/* Button */
+/* ======================= */
+.btn {
+    background: linear-gradient(to right, #ff3366, #ff6699);
+    color: white;
+    padding: 15px 35px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 1.05rem;
+    margin-top: 20px;
+    animation: pulse 2s infinite;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px rgba(255, 51, 102, 0.8), 0 0 40px rgba(255, 102, 153, 0.6);
+}
+
+/* ======================= */
+/* Flying Hearts */
+/* ======================= */
+.flying-hearts {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 999;
+}
+
+.flying-heart {
+    position: absolute;
+    bottom: -20px;
+    font-size: 24px;
+    color: #ff3366;
+    animation: flyUp 4s linear forwards;
+    opacity: 0.8;
+}
+
+@keyframes flyUp {
+    0% { transform: translateY(0) scale(0.8) rotate(0deg); opacity: 0.8; }
+    50% { transform: translateY(-50vh) scale(1.2) rotate(180deg); opacity: 1; }
+    100% { transform: translateY(-100vh) scale(1.5) rotate(360deg); opacity: 0; }
+}
+
+/* ======================= */
+/* Animations */
+/* ======================= */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes popIn {
+    0% { opacity: 0; transform: scale(0.8); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 rgba(255, 51, 102, 0.6); }
+    50% { box-shadow: 0 0 20px rgba(255, 51, 102, 0.8); }
+    100% { box-shadow: 0 0 0 rgba(255, 51, 102, 0.6); }
+}
+
+@keyframes surprisePop {
+    0% { opacity: 0; transform: scale(0.5) translateY(-20px); }
+    50% { transform: scale(1.2) translateY(10px); opacity: 1; }
+    100% { transform: scale(1) translateY(0); }
+}
